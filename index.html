@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Food House Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <nav>
+        <h1>Food House</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#reservation">Reservation</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button onclick="showCart()">Cart 🛒 (<span id="cart-count">0</span>)</button>
+    </nav>
+</header>
+
+<section id="home" class="hero">
+    <div class="hero-text">
+        <h2>Delicious Food<br>Made With Love </h2>
+        <p>Welcome to Food House Restaurant. Enjoy delicious meals made from fresh ingredients.</p>
+        <a href="#menu" class="button">View Menu</a>
+    </div>
+</section>
+
+<section id="menu">
+    <h2 class="section-title">Our Menu</h2>
+    <div class="categories">
+        <button onclick="filterFood('all')">All</button>
+        <button onclick="filterFood('pizza')">Pizza</button>
+        <button onclick="filterFood('burger')">Burgers</button>
+        <button onclick="filterFood('pasta')">Pasta</button>
+        <button onclick="filterFood('drink')">Drinks</button>
+    </div>
+
+    <div class="menu-container">
+        <div class="food-card pizza">
+            <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600" alt="Pizza">
+            <h3>Margherita Pizza</h3><p>Tomato sauce, mozzarella and fresh basil.</p><h4>$10</h4>
+            <button onclick="addToCart('Margherita Pizza', 10)">Add to Cart</button>
+        </div>
+        <div class="food-card pizza">
+            <img src="https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600" alt="Pepperoni Pizza">
+            <h3>Pepperoni Pizza</h3><p>Tomato sauce, cheese and pepperoni.</p><h4>$12</h4>
+            <button onclick="addToCart('Pepperoni Pizza', 12)">Add to Cart</button>
+        </div>
+        <div class="food-card burger">
+            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=600" alt="Burger">
+            <h3>Classic Burger</h3><p>Beef burger with cheese, lettuce and tomato.</p><h4>$9</h4>
+            <button onclick="addToCart('Classic Burger', 9)">Add to Cart</button>
+        </div>
+        <div class="food-card burger">
+            <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?w=600" alt="Cheese Burger">
+            <h3>Cheese Burger</h3><p>Beef burger with double cheese and special sauce.</p><h4>$11</h4>
+            <button onclick="addToCart('Cheese Burger', 11)">Add to Cart</button>
+        </div>
+        <div class="food-card pasta">
+            <img src="https://images.unsplash.com/photo-1551892374-ecf8754cf8b0?w=600" alt="Pasta">
+            <h3>Spaghetti</h3><p>Spaghetti with tomato sauce and parmesan cheese.</p><h4>$8</h4>
+            <button onclick="addToCart('Spaghetti', 8)">Add to Cart</button>
+        </div>
+        <div class="food-card pasta">
+            <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=600" alt="Creamy Pasta">
+            <h3>Creamy Pasta</h3><p>Pasta with creamy sauce, mushrooms and cheese.</p><h4>$10</h4>
+            <button onclick="addToCart('Creamy Pasta', 10)">Add to Cart</button>
+        </div>
+        <div class="food-card drink">
+            <img src="https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e?w=600" alt="Lemonade">
+            <h3>Fresh Lemonade</h3><p>Fresh lemon juice with mint.</p><h4>$4</h4>
+            <button onclick="addToCart('Fresh Lemonade', 4)">Add to Cart</button>
+        </div>
+        <div class="food-card drink">
+            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600" alt="Orange Juice">
+            <h3>Orange Juice</h3><p>Freshly squeezed orange juice.</p><h4>$4</h4>
+            <button onclick="addToCart('Orange Juice', 4)">Add to Cart</button>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="about">
+    <div>
+        <h2>About Us</h2>
+        <p>Food House is a family restaurant that serves delicious food using fresh ingredients.</p>
+        <p>Our goal is to give our customers great food, friendly service and a wonderful experience.</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Restaurant">
+</section>
+
+<section id="reservation">
+    <h2 class="section-title">Reserve a Table</h2>
+    <form id="reservation-form">
+        <label>Your Name</label>
+        <input type="text" id="name" required>
+        <label>Your Phone</label>
+        <input type="tel" id="phone" required>
+        <label>Date</label>
+        <input type="date" id="date" required>
+        <label>Time</label>
+        <input type="time" id="time" required>
+        <label>Number of Guests</label>
+        <select id="guests">
+            <option value="1">1 Guest</option><option value="2">2 Guests</option>
+            <option value="3">3 Guests</option><option value="4">4 Guests</option>
+            <option value="5">5 Guests</option><option value="6">6 Guests</option>
+        </select>
+        <button type="submit">Reserve Table</button>
+    </form>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contact Us</h2>
+    <p>📍 25 Main Street, Suez, Egypt</p>
+    <p>📞 +20 100 123 4567</p>
+    <p>✉ foodhouse@gmail.com</p>
+</section>
+
+<footer>
+    <h2>Food House</h2>
+    <p>© 2026 Food House Restaurant</p>
+</footer>
+
+<div id="cart" class="cart">
+    <div class="cart-content">
+        <button class="close" onclick="closeCart()">X</button>
+        <h2>Your Cart</h2>
+        <div id="cart-items"><p>Your cart is empty.</p></div>
+        <h3>Total: $<span id="total">0</span></h3>
+        <button onclick="checkout()">Checkout</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
